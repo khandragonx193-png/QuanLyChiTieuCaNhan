@@ -2,61 +2,140 @@
 
 @{
     ViewData["Title"] = "Xóa giao dịch";
+    var isThu = Model.Categorys?.KieuCategory == "Thu";
 }
 
 <div class="container mt-4 mb-5">
     <div class="row justify-content-center">
         <div class="col-md-8 col-lg-6">
 
-            <!-- Header -->
+            @* Header với nút quay lại đồng bộ *@
             <div class="d-flex align-items-center mb-4">
                 <a asp-action="Index" class="btn-back me-3">←</a>
-                <h2 style="font-weight: 800; color: var(--text-dark); margin: 0;">
-                    Xóa giao dịch 🗑️
-                </h2>
+                <h2 style="font-weight: 800; color: var(--text-dark); margin: 0;">Xác nhận xóa 🗑️</h2>
             </div>
 
-            <!-- Card -->
-            <div class="card-money-mate shadow-sm p-4">
+            @* Card Bento Cảnh báo *@
+            <div class="card-money-mate shadow-sm border-danger-soft">
 
-                <div class="alert alert-danger text-center">
-                    ⚠️ Bạn có chắc chắn muốn xóa giao dịch này không?
+                <div class="text-center mb-4">
+                    <div class="warning-icon mb-3">⚠️</div>
+                    <h5 class="fw-bold text-danger">Hành động này không thể hoàn tác!</h5>
+                    <p class="text-muted small">Bạn có chắc chắn muốn xóa vĩnh viễn giao dịch này?</p>
                 </div>
 
-                <!-- Thông tin -->
-                <div class="mb-3">
-                    <strong>Tên:</strong> @Model.TransactionName
+                @* Tóm tắt giao dịch sắp xóa *@
+                <div class="transaction-preview p-3 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-bold">@Model.TransactionName</span>
+                        <span class="badge @(isThu ? "bg-success-light" : "bg-danger-light")">
+                            @Model.Categorys?.CategoryName
+                        </span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted small">@Model.TransacitonDate.ToString("dd/MM/yyyy")</span>
+                        <span class="fw-800 @(isThu ? "text-success" : "text-danger")">
+                            @(isThu ? "+" : "-") @String.Format("{0:N0}", Model.TransactionMoney) VNĐ
+                        </span>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.TransacitonDescip))
+                    {
+                        <div class="mt-2 pt-2 border-top small text-muted italic">
+                            " @Model.TransacitonDescip "
+                        </div>
+                    }
                 </div>
 
-                <div class="mb-3">
-                    <strong>Số tiền:</strong> @Model.TransactionMoney
-                </div>
-
-                <div class="mb-3">
-                    <strong>Ngày:</strong> @Model.TransacitonDate
-                </div>
-
-                <div class="mb-4">
-                    <strong>Mô tả:</strong> @Model.TransacitonDescip
-                </div>
-
-                <!-- 🔥 FORM XÓA CHUẨN -->
+                @* Form Xóa *@
                 <form asp-action="Delete" method="post">
                     <input type="hidden" asp-for="TransactionId" />
 
-                    <button type="submit" class="btn btn-danger w-100 py-3">
-                        ❌ Xóa giao dịch
+                    <button type="submit" class="btn-delete-final w-100 mb-3">
+                        Vâng, tôi muốn xóa ❌
                     </button>
                 </form>
-            </div>
 
-            <!-- Back -->
-            <div class="mt-4 text-center">
-                <a asp-action="Index" class="text-link-cancel">
-                    Hủy và quay lại
-                </a>
+                <div class="text-center">
+                    <a asp-action="Index" class="text-link-cancel">
+                        Không, giữ lại giao dịch này
+                    </a>
+                </div>
             </div>
-
         </div>
     </div>
 </div>
+
+<style>
+    /* Biến màu bổ sung cho trang Delete */
+    :root {
+        --danger-soft: #fff5f5;
+        --danger-deep: #ff5f5f;
+        --success-soft: #f0fff4;
+    }
+
+    /* Hiệu ứng rung nhẹ cho icon cảnh báo */
+    .warning-icon {
+        font-size: 3.5rem;
+        animation: shake 0.5s ease-in-out infinite alternate;
+    }
+
+    @@keyframes shake {
+        from {
+            transform: rotate(-5deg);
+        }
+
+        to {
+            transform: rotate(5deg);
+        }
+    }
+
+    /* Box hiển thị thông tin giao dịch bên trong Card */
+    .transaction-preview {
+        background-color: var(--bg-page);
+        border: 2px dashed #ddd;
+        border-radius: 20px;
+    }
+
+    /* Nút xóa cuối cùng - Mạnh mẽ và dứt khoát */
+    .btn-delete-final {
+        background-color: var(--danger-deep);
+        color: white;
+        border: 3px solid #000;
+        border-radius: 50px;
+        padding: 15px;
+        font-weight: 800;
+        font-size: 1.1rem;
+        transition: all 0.2s;
+        box-shadow: 0 4px 0 #000;
+    }
+
+        .btn-delete-final:hover {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #000;
+            background-color: #e04a4a;
+        }
+
+        .btn-delete-final:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+    /* Badge tùy chỉnh */
+    .bg-danger-light {
+        background-color: #ffebeb;
+        color: #ff5f5f;
+    }
+
+    .bg-success-light {
+        background-color: #e6fffa;
+        color: #008d5d;
+    }
+
+    .fw-800 {
+        font-weight: 800;
+    }
+
+    .border-danger-soft {
+        border: 2px solid #ff5f5f !important;
+    }
+</style>
