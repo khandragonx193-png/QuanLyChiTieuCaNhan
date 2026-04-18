@@ -132,13 +132,14 @@ namespace QuanLyChiTieuCaNhan.Controllers
         // GET: Delete
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null) return NotFound();
+            if (id == null)
+                return NotFound();
 
             var transaction = await _context.Transaction
-                .Include(t => t.Categorys)
                 .FirstOrDefaultAsync(m => m.TransactionId == id);
 
-            if (transaction == null) return NotFound();
+            if (transaction == null)
+                return NotFound();
 
             return View(transaction);
         }
@@ -150,18 +151,13 @@ namespace QuanLyChiTieuCaNhan.Controllers
         {
             var transaction = await _context.Transaction.FindAsync(id);
 
-            if (transaction == null) return NotFound();
-
-            string ten = transaction.TransactionName;
-
-            _context.Transaction.Remove(transaction);
-
-            _context.Notification.Add(new Notification
+            if (transaction != null)
             {
-                Message = "Bạn vừa xóa giao dịch: " + ten
-            });
+                _context.Transaction.Remove(transaction);
+                await _context.SaveChangesAsync();
+            }
 
-            await _context.SaveChangesAsync();
+            // 🔥 FIX LỖI CHÍNH Ở ĐÂY
             return RedirectToAction(nameof(Index));
         }
     }
