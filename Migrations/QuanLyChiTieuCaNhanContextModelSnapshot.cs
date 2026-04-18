@@ -45,6 +45,29 @@ namespace QuanLyChiTieuCaNhan.Migrations
                     b.ToTable("Notification");
                 });
 
+            modelBuilder.Entity("QuanLyChiTieuCaNhan.Models.Budget", b =>
+                {
+                    b.Property<int>("BudgetId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BudgetId"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("Month")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("BudgetId");
+
+                    b.ToTable("Budget");
+                });
+
             modelBuilder.Entity("QuanLyChiTieuCaNhan.Models.Category", b =>
                 {
                     b.Property<int>("CategoryId")

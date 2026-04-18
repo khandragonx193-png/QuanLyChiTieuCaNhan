@@ -29,5 +29,6 @@ namespace QuanLyChiTieuCaNhan.Data
 
         public DbSet<QuanLyChiTieuCaNhan.Models.Category> Category { get; set; } = default!;
         public DbSet<QuanLyChiTieuCaNhan.Models.Transaction> Transaction { get; set; } = default!;
+        public DbSet<Budget> Budget { get; set; }
     }
 }

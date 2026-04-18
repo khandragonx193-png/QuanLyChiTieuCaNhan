@@ -1,0 +1,76 @@
+﻿@model QuanLyChiTieuCaNhan.Models.Budget // Hoặc Model tương ứng của bạn
+
+@{
+    ViewData["Title"] = "Thiết lập ngân sách";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+
+            @* Tiêu đề trang *@
+            <div class="text-center mb-4">
+                <h2 style="font-weight: 800; color: var(--text-dark);">💰 Thiết lập ngân sách</h2>
+                <p class="text-muted small">Kiểm soát chi tiêu để tiết kiệm nhiều hơn</p>
+            </div>
+
+            @* Card Ngân sách *@
+            <div class="card-money-mate shadow-sm">
+                <form method="post">
+                    <div class="form-group mb-4">
+                        <label class="ms-2 mb-2 fw-bold">Hạn mức chi tiêu mong muốn:</label>
+                        <div class="input-group">
+                            <input type="number" name="amount" class="form-control fw-bold py-3"
+                                   style="border-radius: 15px 0 0 15px; border: 1.5px solid var(--mint-border); font-size: 1.2rem; color: var(--dark-green);"
+                                   placeholder="Nhập số tiền..." required />
+                            <span class="input-group-text bg-white"
+                                  style="border: 1.5px solid var(--mint-border); border-left: none; border-radius: 0 15px 15px 0; font-weight: bold; color: var(--text-dark);">VNĐ</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-mate w-100 py-3 shadow-sm">
+                        ✨ Lưu ngân sách ngay
+                    </button>
+                </form>
+
+                @if (Model != null)
+                {
+                    <div class="mt-4 p-3 text-center" style="background-color: var(--mint-light); border-radius: 15px; border: 1px dashed var(--mint-border);">
+                        <span class="text-muted d-block small">Ngân sách hiện tại</span>
+                        <h3 class="m-0" style="font-weight: 800; color: var(--dark-green);">
+                            @String.Format("{0:N0}", Model.Amount) đ
+                        </h3>
+                    </div>
+                }
+
+                @if (ViewBag.Message != null)
+                {
+                    <div class="alert alert-success mt-3 text-center border-0 small" style="border-radius: 12px; background-color: #e6fffa; color: #008d5d;">
+                        ✅ @ViewBag.Message
+                    </div>
+                }
+            </div>
+
+            @* Link quay lại *@
+            <div class="mt-4 text-center">
+                <a asp-action="Index" class="text-decoration-none" style="color: var(--text-dark); font-weight: 600; opacity: 0.7;">
+                    ← Quay lại trang chủ
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* CSS bổ trợ để trang trông "xịn" hơn */
+    .form-control:focus {
+        border-color: var(--dark-green) !important;
+        box-shadow: 0 0 0 0.2rem rgba(0, 200, 151, 0.15) !important;
+    }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+</style>
