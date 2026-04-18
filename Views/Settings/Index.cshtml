@@ -1,0 +1,86 @@
+﻿<div class="container mt-4">
+    <h2 class="mb-4" style="font-weight: 800; color: var(--text-dark);">⚙️ Cài đặt</h2>
+
+    <div class="row">
+        <div class="col-md-8 col-lg-6">
+            <div class="card-money-mate">
+                <div class="settings-list">
+
+                    @* Mục Quản lý tài khoản *@
+                    <a asp-action="Account" class="setting-item d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box me-3">👤</div>
+                            <span class="fw-bold">Quản lý tài khoản</span>
+                        </div>
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+
+                    <hr class="my-2" style="border-top: 1px solid var(--mint-border); opacity: 0.3;">
+
+                    @* Mục Quản lý thông báo *@
+                    <a asp-action="Notifications" class="setting-item d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box me-3">🔔</div>
+                            <span class="fw-bold">Quản lý thông báo</span>
+                        </div>
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+
+                    <hr class="my-2" style="border-top: 1px solid var(--mint-border); opacity: 0.3;">
+
+                    @* Mục Điều khoản *@
+                    <a asp-action="Terms" class="setting-item d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box me-3">📜</div>
+                            <span class="fw-bold">Điều khoản & Chính sách</span>
+                        </div>
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+
+                </div>
+            </div>
+
+            @* Nút đăng xuất tách biệt *@
+            <div class="mt-4 text-center">
+                <a asp-controller="Account" asp-action="Logout" class="btn btn-mate w-100" style="background-color: #ffeded; color: #ff5f5f; border-color: #ff5f5f;">
+                    Đăng xuất
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Style cho danh sách cài đặt */
+    .setting-item {
+        padding: 15px 10px;
+        text-decoration: none !important;
+        color: var(--text-dark) !important;
+        border-radius: 15px;
+        transition: all 0.2s;
+    }
+
+        .setting-item:hover {
+            background-color: var(--mint-main);
+            padding-left: 20px; /* Hiệu ứng trượt nhẹ khi hover */
+        }
+
+    .icon-box {
+        width: 40px;
+        height: 40px;
+        background: #fff;
+        border: 1px solid var(--mint-border);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+
+    /* Mũi tên chevron (nếu bạn dùng Bootstrap Icon, nếu không có thể thay bằng dấu >) */
+    .bi-chevron-right::before {
+        content: "〉";
+        font-weight: bold;
+        font-style: normal;
+    }
+</style>

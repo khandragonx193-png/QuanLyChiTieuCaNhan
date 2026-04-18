@@ -1,0 +1,102 @@
+﻿@model QuanLyChiTieuCaNhan.Models.Transaction
+
+@{
+    ViewData["Title"] = "Thêm giao dịch mới";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+
+            @* Tiêu đề trang *@
+            <div class="d-flex align-items-center mb-4">
+                <a asp-action="Index" class="text-decoration-none me-3" style="color: var(--dark-green); font-size: 1.5rem;">←</a>
+                <h2 style="font-weight: 800; color: var(--text-dark); margin: 0;">Thêm giao dịch mới 📝</h2>
+            </div>
+
+            @* Card Form Bento *@
+            <div class="card-money-mate">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    @* Tên giao dịch *@
+                    <div class="form-group mb-3">
+                        <label asp-for="TransactionName" class="ms-2 mb-1 fw-bold">Tên khoản chi/thu:</label>
+                        <input asp-for="TransactionName" class="form-control" placeholder="Ví dụ: Đi chợ, Lương tháng 4..." />
+                        <span asp-validation-for="TransactionName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row">
+                        @* Số tiền *@
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="TransactionMoney" class="ms-2 mb-1 fw-bold">Số tiền (VNĐ):</label>
+                            <input asp-for="TransactionMoney" class="form-control fw-bold" style="color: var(--dark-green);" placeholder="0" />
+                            <span asp-validation-for="TransactionMoney" class="text-danger small"></span>
+                        </div>
+
+                        @* Ngày tháng *@
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="TransacitonDate" class="ms-2 mb-1 fw-bold">Ngày giao dịch:</label>
+                            <input asp-for="TransacitonDate" class="form-control" type="date" />
+                            <span asp-validation-for="TransacitonDate" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    @* Danh mục *@
+                    <div class="form-group mb-3">
+                        <label asp-for="CategoryId" class="ms-2 mb-1 fw-bold">Danh mục:</label>
+                        <select asp-for="CategoryId" class="form-control form-select" asp-items="ViewBag.CategoryId"
+                                style="border-radius: 15px; border: 1.5px solid var(--mint-border);"></select>
+                    </div>
+
+                    @* Mô tả *@
+                    <div class="form-group mb-4">
+                        <label asp-for="TransacitonDescip" class="ms-2 mb-1 fw-bold">Ghi chú/Mô tả:</label>
+                        <textarea asp-for="TransacitonDescip" class="form-control" rows="3" placeholder="Nhập thêm chi tiết nếu cần..."></textarea>
+                        <span asp-validation-for="TransacitonDescip" class="text-danger small"></span>
+                    </div>
+
+                    @* Nút lưu *@
+                    <div class="form-group text-center">
+                        <button type="submit" class="btn btn-mate w-100 py-3" style="font-size: 1.1rem;">
+                            ✨ Lưu giao dịch ngay
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            @* Nút quay lại *@
+            <div class="mt-4 text-center">
+                <a asp-action="Index" class="text-decoration-none" style="color: var(--text-dark); font-weight: 600; opacity: 0.7;">
+                    Hủy và quay lại danh sách
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<style>
+    /* Tăng cường style cho các ô input để khớp với style Money Mate */
+    .form-control {
+        padding: 12px 15px;
+        background-color: #ffffff;
+        transition: all 0.2s;
+    }
+
+        .form-control:focus {
+            border-color: var(--dark-green);
+            box-shadow: 0 0 0 0.2rem rgba(0, 210, 129, 0.15);
+            background-color: var(--bg-page);
+        }
+
+    /* Bo góc cho Select box của Bootstrap */
+    .form-select {
+        background-position: right 1rem center;
+    }
+</style>

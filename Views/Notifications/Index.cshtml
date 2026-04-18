@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Notification>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 style="font-weight: 800; color: var(--text-dark);">🔔 Thông báo</h2>
+        <span class="badge" style="background-color: var(--mint-main); color: var(--text-dark); border-radius: 10px; padding: 8px 15px;">
+            Tổng số: @Model.Count()
+        </span>
+    </div>
+
+    <div class="notification-list">
+        @foreach (var item in Model)
+        {
+            @* Sử dụng độ mờ (opacity) hoặc màu nền nhạt hơn cho thông báo đã đọc *@
+            <div class="notification-item d-flex justify-content-between align-items-center mb-3"
+                 style="background-color: @(item.IsRead ? "var(--bg-page)" : "var(--mint-light)");
+                            border: 2px solid @(item.IsRead ? "#ddd" : "var(--mint-border)");
+                            border-radius: 20px; padding: 15px 25px; transition: 0.3s;">
+
+                <div class="d-flex align-items-center">
+                    @* Icon trạng thái *@
+                    <div class="status-dot me-3"
+                         style="width: 12px; height: 12px; background-color: @(item.IsRead ? "#ccc" : "#00D281"); border-radius: 50%;">
+                    </div>
+
+                    <div>
+                        <p class="mb-0 @(item.IsRead ? "text-muted" : "fw-bold")" style="font-size: 1.05rem;">
+                            @item.Message
+                        </p>
+                        <small style="color: #888;">
+                            <i class="bi bi-clock me-1"></i> @item.CreatedDate.ToString("HH:mm - dd/MM/yyyy")
+                        </small>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <span style="font-size: 0.85rem; font-weight: 600; color: @(item.IsRead ? "#999" : "var(--dark-green)");">
+                        @(item.IsRead ? "Đã xem" : "Mới")
+                    </span>
+
+                    @* Nút xóa dạng icon tròn *@
+                    <a asp-action="Delete" asp-route-id="@item.NotificationId"
+                       class="btn-delete-notify"
+                       style="color: #ff5f5f; text-decoration: none; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; border: 1px solid #ff5f5f;">
+                        <i class="bi bi-trash"></i> ✕
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .notification-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .btn-delete-notify:hover {
+        background-color: #ff5f5f !important;
+        color: white !important;
+    }
+
+    /* Hiệu ứng cho thông báo chưa đọc */
+    .notification-item:not([style*="background-color: var(--bg-page)"]) {
+        box-shadow: 0 4px 10px rgba(0, 200, 151, 0.1);
+    }
+</style>

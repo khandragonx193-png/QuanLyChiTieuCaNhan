@@ -1,0 +1,50 @@
+﻿@{
+    var role = Context.Session.GetString("Role");
+}
+
+<div class="d-flex flex-column justify-content-center align-items-center" style="min-height: 80vh;">
+
+    @* Nút thêm sản phẩm cho Admin - Thiết kế dạng nút nổi bật phía trên *@
+    @if (role == "Admin")
+    {
+        <div class="mb-4">
+            <a asp-action="Create" class="btn btn-mate" style="background-color: var(--mint-main); color: var(--text-dark);">
+                + Thêm sản phẩm mới
+            </a>
+        </div>
+    }
+
+    @* Card Đăng nhập chính *@
+    <div class="card-money-mate text-center" style="width: 100%; max-width: 450px;">
+        <h2 class="mb-4" style="font-weight: 800; color: var(--text-dark);">Đăng nhập vào Money Mate</h2>
+
+        <p class="mb-4" style="font-size: 0.9rem;">
+            Chưa có tài khoản? <a asp-action="Register" style="color: #00D281; font-weight: bold; text-decoration: none;">Đăng ký tại đây</a>
+        </p>
+
+        <form method="post">
+            <div class="mb-3 text-start">
+                <label class="ms-2 mb-1 fw-bold">Tên đăng nhập:</label>
+                <input type="text" name="username" class="form-control" placeholder="Username" required />
+            </div>
+
+            <div class="mb-3 text-start">
+                <label class="ms-2 mb-1 fw-bold">Mật khẩu:</label>
+                <input type="password" name="password" class="form-control" placeholder="Password" required />
+            </div>
+
+            <div class="text-end mb-4">
+                <a asp-action="ForgotPassword" style="font-size: 0.85rem; color: var(--text-dark); text-decoration: italic;">Quên mật khẩu?</a>
+            </div>
+
+            <button type="submit" class="btn btn-mate w-100 py-2" style="font-size: 1.1rem;">Đăng Nhập</button>
+        </form>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="mt-3 p-2" style="background-color: #ffe5e5; border-radius: 10px; color: red; font-size: 0.9rem;">
+                @ViewBag.Error
+            </div>
+        }
+    </div>
+</div>

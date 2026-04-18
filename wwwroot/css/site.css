@@ -1,0 +1,83 @@
+/* 1. Định nghĩa bảng màu và biến số */
+:root {
+    --mint-main: #98FFD2; /* Xanh mint chủ đạo */
+    --mint-light: #E2FFF2; /* Nền các box nội dung */
+    --mint-border: #00C897; /* Màu viền xanh */
+    --text-dark: #1A4D3E; /* Màu chữ xanh đậm */
+    --bg-page: #F0FAF6; /* Màu nền trang */
+    --radius-huge: 35px; /* Bo góc cực lớn cho các card */
+    --radius-pill: 50px; /* Bo góc cho nút bấm */
+}
+
+/* 2. Reset nền tảng */
+body {
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* 3. Navigation Bar phong cách Money Mate */
+.navbar {
+    background-color: var(--mint-main) !important;
+    border-bottom: 2px solid var(--mint-border);
+    padding: 1rem 2rem;
+}
+
+.navbar-brand, .nav-link {
+    color: var(--text-dark) !important;
+    font-weight: 700;
+    text-transform: none;
+}
+
+/* 4. Thẻ Card (Bento Box style) */
+.card-money-mate {
+    background-color: var(--mint-light);
+    border: 2px solid var(--mint-border);
+    border-radius: var(--radius-huge);
+    padding: 25px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+/* 5. Nút bấm đặc trưng (Button) */
+.btn-mate {
+    background-color: #00D281;
+    color: white;
+    border: 2px solid #000;
+    border-radius: var(--radius-pill);
+    padding: 10px 35px;
+    font-weight: 800;
+    text-transform: none;
+}
+
+    .btn-mate:hover {
+        background-color: var(--mint-main);
+        color: #000;
+        transform: translateY(-2px);
+    }
+
+/* 6. Ô nhập liệu (Inputs) */
+.form-control {
+    border-radius: 15px;
+    border: 1.5px solid var(--mint-border);
+    padding: 12px;
+}
+
+/* 7. Các dòng Giao dịch (List items) */
+.transaction-row {
+    background-color: var(--mint-main);
+    border-radius: 20px;
+    padding: 15px 25px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--mint-border);
+}
+
+/* 8. Tiêu đề trang */
+h1, .display-4 {
+    color: var(--text-dark);
+    font-weight: 300; /* Nhẹ nhàng thanh thoát như mẫu */
+    margin-bottom: 1.5rem;
+}

@@ -1,0 +1,133 @@
+﻿@model QuanLyChiTieuCaNhan.Models.Transaction
+
+@{
+    ViewData["Title"] = "Chỉnh sửa giao dịch";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+
+            @* Tiêu đề trang *@
+            <div class="d-flex align-items-center mb-4">
+                <a asp-action="Index" class="btn-back me-3">←</a>
+                <h2 style="font-weight: 800; color: var(--text-dark); margin: 0;">Chỉnh sửa giao dịch ✏️</h2>
+            </div>
+
+            @* Card Form Bento *@
+            <div class="card-money-mate shadow-sm">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 small mb-3" style="border-radius:15px"></div>
+
+                    @* Hidden ID - Quan trọng nhất *@
+                    <input type="hidden" asp-for="TransactionId" />
+
+                    @* Tên giao dịch *@
+                    <div class="form-group mb-3">
+                        <label class="ms-2 mb-1 fw-bold">Tên giao dịch:</label>
+                        <input asp-for="TransactionName" class="form-control" placeholder="Nhập tên giao dịch..." />
+                        <span asp-validation-for="TransactionName" class="text-danger small ms-2"></span>
+                    </div>
+
+                    <div class="row">
+                        @* Số tiền *@
+                        <div class="col-md-6 form-group mb-3">
+                            <label class="ms-2 mb-1 fw-bold">Số tiền (VNĐ):</label>
+                            <div class="input-group">
+                                <input asp-for="TransactionMoney" class="form-control fw-bold" style="color: var(--dark-green); border-right:none;" />
+                                <span class="input-group-text bg-white" style="border-left:none; border-radius: 0 15px 15px 0; border: 1.5px solid var(--mint-border); font-weight:bold;">đ</span>
+                            </div>
+                            <span asp-validation-for="TransactionMoney" class="text-danger small ms-2"></span>
+                        </div>
+
+                        @* Ngày *@
+                        <div class="col-md-6 form-group mb-3">
+                            <label class="ms-2 mb-1 fw-bold">Ngày:</label>
+                            <input asp-for="TransacitonDate" class="form-control" type="date" />
+                            <span asp-validation-for="TransacitonDate" class="text-danger small ms-2"></span>
+                        </div>
+                    </div>
+
+                    @* Danh mục *@
+                    <div class="form-group mb-3">
+                        <label class="ms-2 mb-1 fw-bold">Danh mục:</label>
+                        <select asp-for="CategoryId" class="form-control form-select custom-select" asp-items="ViewBag.CategoryId"></select>
+                        <span asp-validation-for="CategoryId" class="text-danger small ms-2"></span>
+                    </div>
+
+                    @* Mô tả *@
+                    <div class="form-group mb-4">
+                        <label class="ms-2 mb-1 fw-bold">Mô tả:</label>
+                        <textarea asp-for="TransacitonDescip" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="TransacitonDescip" class="text-danger small ms-2"></span>
+                    </div>
+
+                    @* Nút cập nhật *@
+                    <div class="form-group text-center">
+                        <button type="submit" class="btn btn-mate w-100 py-3 shadow-sm">
+                            💾 Cập nhật thay đổi
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            @* Link quay lại *@
+            <div class="mt-4 text-center">
+                <a asp-action="Index" class="text-link-cancel">
+                    Hủy bỏ và trở lại trang danh sách
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<style>
+    /* Reuse styles from Create page to ensure consistency */
+    .btn-back {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--mint-light);
+        border: 2px solid var(--mint-border);
+        border-radius: 15px;
+        color: var(--dark-green);
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+        .btn-back:hover {
+            background: var(--primary-mint);
+            transform: translateX(-5px);
+        }
+
+    .custom-select {
+        border-radius: 15px !important;
+        border: 1.5px solid var(--mint-border) !important;
+        padding: 12px 15px;
+    }
+
+    .text-link-cancel {
+        color: #999;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .text-link-cancel:hover {
+            color: #ff5f5f;
+        }
+
+    .input-group > .form-control {
+        border-radius: 15px 0 0 15px !important;
+        border: 1.5px solid var(--mint-border);
+    }
+</style>

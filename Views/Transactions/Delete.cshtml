@@ -1,0 +1,144 @@
+﻿@model QuanLyChiTieuCaNhan.Models.Transaction
+
+@{
+    ViewData["Title"] = "Thêm giao dịch mới";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+
+            @* Tiêu đề trang với nút Back phong cách Money Mate *@
+            <div class="d-flex align-items-center mb-4">
+                <a asp-action="Index" class="btn-back me-3">
+                    <i class="bi bi-arrow-left"></i> ←
+                </a>
+                <h2 style="font-weight: 800; color: var(--text-dark); margin: 0;">Thêm giao dịch mới 📝</h2>
+            </div>
+
+            @* Card Form Bento *@
+            <div class="card-money-mate shadow-sm">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 small mb-3" style="border-radius:15px"></div>
+
+                    @* Tên giao dịch *@
+                    <div class="form-group mb-3">
+                        <label asp-for="TransactionName" class="ms-2 mb-1 fw-bold">Tên khoản chi/thu:</label>
+                        <input asp-for="TransactionName" class="form-control" placeholder="Ví dụ: Đi chợ, Lương tháng 4..." />
+                        <span asp-validation-for="TransactionName" class="text-danger small ms-2"></span>
+                    </div>
+
+                    <div class="row">
+                        @* Số tiền - Nổi bật với màu xanh đặc trưng *@
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="TransactionMoney" class="ms-2 mb-1 fw-bold">Số tiền (VNĐ):</label>
+                            <div class="input-group">
+                                <input asp-for="TransactionMoney" class="form-control fw-bold" style="color: var(--dark-green); border-right:none;" placeholder="0" />
+                                <span class="input-group-text bg-white" style="border-left:none; border-radius: 0 15px 15px 0; border: 1.5px solid var(--mint-border); font-weight:bold; color: var(--text-dark)">đ</span>
+                            </div>
+                            <span asp-validation-for="TransactionMoney" class="text-danger small ms-2"></span>
+                        </div>
+
+                        @* Ngày tháng - Hiện đại *@
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="TransacitonDate" class="ms-2 mb-1 fw-bold">Ngày giao dịch:</label>
+                            <input asp-for="TransacitonDate" class="form-control" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                            <span asp-validation-for="TransacitonDate" class="text-danger small ms-2"></span>
+                        </div>
+                    </div>
+
+                    @* Danh mục - Đồng bộ Select box *@
+                    <div class="form-group mb-3">
+                        <label asp-for="CategoryId" class="ms-2 mb-1 fw-bold">Danh mục chi tiêu:</label>
+                        <select asp-for="CategoryId" class="form-control form-select custom-select" asp-items="ViewBag.CategoryId">
+                            <option value="">-- Chọn danh mục --</option>
+                        </select>
+                        <span asp-validation-for="CategoryId" class="text-danger small ms-2"></span>
+                    </div>
+
+                    @* Mô tả - Textarea mềm mại *@
+                    <div class="form-group mb-4">
+                        <label asp-for="TransacitonDescip" class="ms-2 mb-1 fw-bold">Ghi chú/Mô tả:</label>
+                        <textarea asp-for="TransacitonDescip" class="form-control" rows="3" placeholder="Nhập thêm chi tiết về giao dịch này..."></textarea>
+                        <span asp-validation-for="TransacitonDescip" class="text-danger small ms-2"></span>
+                    </div>
+
+                    @* Nút lưu hành động chính *@
+                    <div class="form-group text-center">
+                        <button type="submit" class="btn btn-mate w-100 py-3 shadow-sm">
+                            ✨ Lưu giao dịch ngay
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            @* Nút quay lại tinh tế *@
+            <div class="mt-4 text-center">
+                <a asp-action="Index" class="text-link-cancel">
+                    Hủy bỏ và quay lại danh sách
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<style>
+    /* Đảm bảo biến màu luôn tồn tại nếu chưa định nghĩa ở site.css */
+    :root {
+        --primary-mint: #98FFD2;
+        --mint-light: #E2FFF2;
+        --mint-border: #00C897;
+        --dark-green: #008D5D;
+        --text-dark: #1A4D3E;
+    }
+
+    .btn-back {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--mint-light);
+        border: 2px solid var(--mint-border);
+        border-radius: 15px;
+        color: var(--dark-green);
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+        .btn-back:hover {
+            background: var(--primary-mint);
+            transform: translateX(-5px);
+        }
+
+    .custom-select {
+        border-radius: 15px !important;
+        border: 1.5px solid var(--mint-border) !important;
+        height: auto;
+        padding: 12px 15px;
+    }
+
+    .text-link-cancel {
+        color: #999;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .text-link-cancel:hover {
+            color: #ff5f5f;
+        }
+
+    /* Định dạng input group cho đơn vị tiền tệ */
+    .input-group > .form-control {
+        border-radius: 15px 0 0 15px !important;
+        border: 1.5px solid var(--mint-border);
+    }
+</style>

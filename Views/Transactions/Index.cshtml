@@ -1,0 +1,91 @@
+﻿@model IEnumerable<QuanLyChiTieuCaNhan.Models.Transaction>
+
+@{
+    ViewData["Title"] = "Index";
+    var role = Context.Session.GetString("Role");
+}
+
+<div class="container mt-4">
+    @* Tiêu đề và nút thêm *@
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h1 style="font-weight: 800; color: var(--text-dark); margin: 0;">Danh sách giao dịch</h1>
+
+        @if (role == "Admin")
+        {
+            <a asp-action="Create" class="btn btn-mate">
+                + Thêm giao dịch
+            </a>
+        }
+    </div>
+
+    @* Danh sách giao dịch dạng Bento *@
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-12 mb-3">
+                <div class="transaction-row d-flex justify-content-between align-items-center">
+
+                    @* Khối 1: Icon và Thông tin chính *@
+                    <div class="d-flex align-items-center">
+                        <div class="category-icon me-3" style="width: 50px; height: 50px; background: var(--mint-main); border-radius: 15px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--mint-border);">
+                            <span style="font-size: 1.2rem;">📝</span>
+                        </div>
+                        <div>
+                            <h5 class="mb-0" style="font-weight: 700;">@item.TransactionName</h5>
+                            <small class="text-muted">@item.TransacitonDate.ToString("dd/MM/yyyy") | @item.Categorys.CategoryName</small>
+                        </div>
+                    </div>
+
+                    @* Khối 2: Mô tả (Ẩn trên mobile nếu quá dài) *@
+                    <div class="d-none d-lg-block text-muted" style="max-width: 30%; font-size: 0.9rem;">
+                        <i class="bi bi-chat-left-text"></i> @item.TransacitonDescip
+                    </div>
+
+                    @* Khối 3: Số tiền và Loại *@
+                    <div class="text-end me-4">
+                        <div style="font-weight: 800; font-size: 1.2rem; color: @(item.Categorys.KieuCategory == "Thu" ? "#00D281" : "#FF5F5F")">
+                            @(item.Categorys.KieuCategory == "Thu" ? "+" : "-") @String.Format("{0:N0}", item.TransactionMoney)
+                        </div>
+                        <span class="badge" style="background-color: var(--mint-light); color: var(--text-dark); border: 1px solid var(--mint-border); border-radius: 10px;">
+                            @item.Categorys.KieuCategory
+                        </span>
+                    </div>
+
+                    @* Khối 4: Chức năng (Nút bấm tròn gọn gàng) *@
+                    <div class="d-flex gap-2">
+                        <a asp-action="Details" asp-route-id="@item.TransactionId" class="btn btn-sm btn-outline-success" style="border-radius: 10px;">Xem</a>
+
+                        @if (role == "Admin")
+                        {
+                            <a asp-action="Edit" asp-route-id="@item.TransactionId" class="btn btn-sm btn-outline-dark" style="border-radius: 10px;">Sửa</a>
+                            <a asp-action="Delete" asp-route-id="@item.TransactionId" class="btn btn-sm btn-outline-danger" style="border-radius: 10px;">Xóa</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    /* Style đặc thù cho hàng giao dịch */
+    .transaction-row {
+        background-color: var(--mint-light);
+        border: 2px solid var(--mint-border);
+        border-radius: 25px; /* Bo góc cực lớn như ảnh mẫu */
+        padding: 15px 25px;
+        transition: all 0.2s ease-in-out;
+    }
+
+        .transaction-row:hover {
+            transform: translateY(-3px);
+            background-color: #ffffff;
+            box-shadow: 0 10px 20px rgba(0, 200, 151, 0.1);
+        }
+
+    /* Tùy chỉnh nút bấm nhỏ trong danh sách */
+    .btn-sm {
+        padding: 5px 15px;
+        font-weight: 600;
+    }
+</style>

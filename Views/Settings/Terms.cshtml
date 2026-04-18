@@ -1,0 +1,72 @@
+﻿<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            @* Tiêu đề trang *@
+            <h2 class="mb-4" style="font-weight: 800; color: var(--text-dark);">📜 Điều khoản sử dụng</h2>
+
+            @* Nội dung điều khoản *@
+            <div class="card-money-mate" style="background-color: #ffffff;">
+                <div class="terms-content" style="max-height: 500px; overflow-y: auto; padding-right: 15px;">
+                    <h5 class="fw-bold mb-3">1. Quy định chung</h5>
+                    <p class="text-muted">
+                        Chào mừng bạn đến với <b>Money Mate</b>. Khi sử dụng hệ thống này, bạn đồng ý tuân thủ các điều khoản và điều kiện được nêu rõ dưới đây...
+                    </p>
+
+                    <h5 class="fw-bold mb-3">2. Bảo mật dữ liệu</h5>
+                    <p class="text-muted">
+                        Chúng tôi cam kết bảo mật mọi thông tin giao dịch tài chính của bạn. Dữ liệu chỉ được sử dụng cho mục đích thống kê cá nhân và không được chia sẻ cho bên thứ ba...
+                    </p>
+
+                    <h5 class="fw-bold mb-3">3. Trách nhiệm người dùng</h5>
+                    <p class="text-muted">
+                        Người dùng có trách nhiệm tự bảo quản tài khoản và mật khẩu của mình. Mọi giao dịch phát sinh từ tài khoản của bạn sẽ được coi là do bạn thực hiện...
+                    </p>
+
+                    <h5 class="fw-bold mb-3">4. Thay đổi điều khoản</h5>
+                    <p class="text-muted">
+                        Money Mate có quyền cập nhật các điều khoản này bất kỳ lúc nào để phù hợp với sự phát triển của hệ thống và quy định pháp luật.
+                    </p>
+                </div>
+
+                <hr class="my-4" style="border-top: 1px solid var(--mint-border); opacity: 0.3;">
+
+                @* Phần xác nhận *@
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="text-muted small italic">Cập nhật lần cuối: 17/04/2026</span>
+                    <a asp-action="Index" class="btn btn-mate">
+                        Tôi đã hiểu
+                    </a>
+                </div>
+            </div>
+
+            @* Nút quay lại *@
+            <div class="mt-4 text-center">
+                <a asp-action="Index" class="text-decoration-none" style="color: var(--dark-green); font-weight: 600;">
+                    ← Quay lại Cài đặt
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Tùy chỉnh thanh cuộn cho chuyên nghiệp */
+    .terms-content::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .terms-content::-webkit-scrollbar-track {
+        background: var(--bg-page);
+        border-radius: 10px;
+    }
+
+    .terms-content::-webkit-scrollbar-thumb {
+        background: var(--mint-border);
+        border-radius: 10px;
+    }
+
+    .card-money-mate {
+        padding: 40px !important;
+        line-height: 1.6; /* Tăng khoảng cách dòng để dễ đọc hơn */
+    }
+</style>

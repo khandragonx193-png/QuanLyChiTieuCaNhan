@@ -1,0 +1,70 @@
+﻿<div class="container mt-4">
+    @* Phần chào hỏi *@
+    <div class="d-flex align-items-center mb-4">
+        <h2 style="font-weight: 800; color: var(--text-dark);">🏠 Trang chủ</h2>
+    </div>
+
+    @* Box thông tin người dùng & Số dư (Layout Bento) *@
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card-money-mate h-100">
+                <h4 style="color: var(--text-dark);">Xin chào, <b>@ViewBag.Username</b> 👋</h4>
+                <p class="text-muted">Chào mừng bạn quay trở lại với Money Mate.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card-money-mate h-100 text-end">
+                <h3 style="font-size: 1.2rem; color: var(--text-dark);">💰 Số dư tài khoản:</h3>
+                <h2 style="font-weight: 800; color: #00D281;">
+                    @String.Format("{0:N0}", ViewBag.SoDu) <span style="font-size: 1rem;">VNĐ</span>
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    @* Danh sách 3 giao dịch gần nhất *@
+    <div class="mt-5">
+        <h3 class="mb-4" style="font-weight: 700; color: var(--text-dark);">🧾 3 giao dịch gần nhất</h3>
+
+        <div class="transaction-list">
+            @foreach (var item in ViewBag.Recent)
+            {
+                <div class="transaction-row d-flex justify-content-between align-items-center mb-3">
+                    @* Bên trái: Tên và Ngày *@
+                    <div class="d-flex flex-column">
+                        <span style="font-weight: 700; font-size: 1.1rem;">@item.TransactionName</span>
+                        <small style="color: #666;">@item.TransacitonDate.ToString("dd/MM/yyyy")</small>
+                    </div>
+
+                    @* Giữa: Loại (Tag bo tròn) *@
+                    <div class="d-none d-md-block">
+                        <span style="background-color: var(--mint-main); border: 1px solid var(--mint-border); border-radius: 20px; padding: 5px 15px; font-size: 0.85rem; font-weight: bold;">
+                            @item.Categorys.KieuCategory
+                        </span>
+                    </div>
+
+                    @* Bên phải: Số tiền *@
+                    <div style="font-weight: 800; font-size: 1.2rem; color: @(item.Categorys.KieuCategory == "Thu" ? "#00D281" : "#FF5F5F")">
+                        @(item.Categorys.KieuCategory == "Thu" ? "+" : "-") @String.Format("{0:N0}", item.TransactionMoney ?? 0) VNĐ
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Bổ sung thêm CSS nếu cần để căn chỉnh dòng giao dịch */
+    .transaction-row {
+        background-color: var(--mint-light) !important;
+        border: 2px solid var(--mint-border) !important;
+        border-radius: 25px !important; /* Bo góc lớn đúng chất Bento */
+        padding: 15px 30px !important;
+        transition: transform 0.2s;
+    }
+
+        .transaction-row:hover {
+            transform: scale(1.01);
+            background-color: var(--mint-main) !important;
+        }
+</style>
